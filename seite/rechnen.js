@@ -1,6 +1,6 @@
 // Alle Beträge in Cent. staffel = [[Menge, Paketpreis], ...], aufsteigend nach Menge.
 (function (g) {
-  const AUF = 200; // Aufschlag pro Dose. staffel bleibt immer der echte Shop-Preis.
+  const AUF = 0; // Kein Aufschlag. Früher gespeicherte Bestellungen haben ihren eigenen Wert (auf) dabei.
   const stufe = (staffel, menge) => staffel.filter(s => s[0] <= menge).pop() || staffel[0];
   // stufenMenge: Dosen, die für den Rabatt zählen. Der Shop zählt alle Sorten einer Marke zusammen
   // (am 24.12.2026 im Warenkorb des Shops geprüft).

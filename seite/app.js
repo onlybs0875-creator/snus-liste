@@ -162,7 +162,7 @@ function frage(html, fertig) {
 }
 function eigenes(p) {
   frage(`<h2>${p ? 'Produkt bearbeiten' : 'Eigenes Produkt'}</h2><label>Name<input name="name" maxlength="120" value="${esc(p?.name)}"></label>
-    <label>Preis pro Stück in € (${euro(R.AUF)} kommen dazu)<input name="preis" inputmode="decimal" placeholder="4,50" value="${p ? (p.staffel[0][1] / 100).toFixed(2).replace('.', ',') : ''}"></label>
+    <label>Preis pro Stück in €<input name="preis" inputmode="decimal" placeholder="4,50" value="${p ? (p.staffel[0][1] / 100).toFixed(2).replace('.', ',') : ''}"></label>
     ${p ? '' : '<label>Menge<input name="menge" type="number" min="1" max="9999" value="1"></label>'}`, d => {
     const name = d.get('name').trim(), c = R.centAus(d.get('preis'));
     if (!name) return 'Bitte gib einen Namen ein.';
