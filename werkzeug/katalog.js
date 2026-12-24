@@ -77,7 +77,7 @@ async function holeKatalog({ fortschritt = () => {}, holen = fetch, pause = PAUS
     const liste = parseSeite(html);
     if (n === 1) {
       erwartet = +(text(html).match(/([\d.]+) Produkte/)?.[1] || '0').replace(/\./g, '');
-      if (!liste.length || !erwartet) throw new Error('Der Shop hat seinen Aufbau geändert.');
+      if (!liste.length || !erwartet) throw new Error(`Der Shop hat eine unerwartete Seite geliefert: „${text(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '')}“, ${html.length} Zeichen, ${kartenZahl(html)} Karten, ${liste.length} lesbar, Aufbau unbekannt, Markt ${html.match(/Shopify\.country\s*=\s*"(\w+)/)?.[1]}, Sprache ${html.match(/<html[^>]*lang="([^"]+)/)?.[1]}, Anzahl „${text(html).match(/[\d.,]+ (Produkte|products)/i)?.[0]}“`);
       seiten = Math.max(1, ...[...html.matchAll(/[?&;]page=(\d+)/g)].map(m => +m[1]), Math.ceil(erwartet / 36));
     }
     karten += kartenZahl(html);
