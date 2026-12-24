@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Snus Liste</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; img-src 'self' https://europesnus.com https://cdn.shopify.com">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Snus Liste">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-512.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="stil.css"></head><body>
+<header><div class="kopf">
+  <strong>Snus Liste</strong>
+  <nav>
+    <button data-tab="shop">Shop</button>
+    <button data-tab="liste">Meine Liste <b id="zahl">0</b></button>
+    <button data-tab="bestellungen">Bestellungen</button>
+  </nav>
+  <button id="abgleich" title="Jetzt mit Europesnus abgleichen"><i></i><span></span></button>
+</div></header>
+<main>
+  <section id="shop" hidden>
+    <input id="suche" type="search" placeholder="Suchen, z. B. Velo Mint" aria-label="Suchen">
+    <div class="filter">
+      <div class="wahl" role="group" aria-label="Auswahl"><button data-nur="">Alle</button><button data-nur="angebot">Angebote</button><button data-nur="deal">Probierdosen</button></div>
+      <span id="treffer"></span>
+      <select id="marke" aria-label="Marke"></select>
+      <select id="staerke" aria-label="Nikotin pro Beutel">
+        <option value="">Alle Stärken</option><option value="0-6">bis 6 mg</option><option value="6-12">über 6 bis 12 mg</option>
+        <option value="12-20">über 12 bis 20 mg</option><option value="20-999">über 20 mg</option></select>
+      <select id="sortierung" aria-label="Sortieren">
+        <option value="">Beliebteste</option><option value="auf">Preis aufsteigend</option><option value="ab">Preis absteigend</option><option value="name">Name A–Z</option></select>
+    </div>
+    <div id="gitter"></div>
+    <button id="mehr" class="rand">Mehr anzeigen</button>
+  </section>
+  <section id="liste" hidden>
+    <div class="zwei">
+      <div>
+        <div class="karte"><div class="titel"><h1>Meine Liste</h1><button id="eigenes" class="rand">+ Eigenes Produkt</button></div><div id="posten"></div></div>
+        <div class="karte" id="spaeterkarte"><h2>Für später gespeichert</h2><div id="spaeter"></div></div>
+      </div>
+      <aside id="kasse"></aside>
+    </div>
+  </section>
+  <section id="bestellungen" hidden><h1>Gespeicherte Bestellungen</h1><div id="archiv"></div></section>
+</main>
+<footer>Private Merkliste, kein Verkauf. Preise von europesnus.com plus 2 € pro Dose, ohne Gewähr. Nikotin macht abhängig, nur ab 18.</footer>
+<dialog id="dialog"><form method="dialog"></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="rechnen.js"></script><script src="web.js"></script><script src="app.js"></script>
+</body></html>
